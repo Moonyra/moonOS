@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { apps, themes } from "../../data/desktop";
 import type { AppId, ThemeName } from "../../data/desktop";
+import { moonPhase } from "../../lib/moon";
 
 export type TerminalProps = {
   theme: typeof themes[ThemeName];
@@ -15,11 +16,38 @@ export default function Terminal({ theme, themeName, onOpenApp, onCloseApp }: Te
     "moonOS Terminal [Version 1.0]",
     'Type "help" to see available commands.',
   ]);
+  const [verlauf, setVerlauf] = useState<string[]>([]);
+  const [verlaufIndex, setVerlaufIndex] = useState<number | null>(null);
+  const ausgabeRef = useRef<HTMLDivElement>(null);
+  const eingabeRef = useRef<HTMLInputElement>(null);
+
+  // Always keep the newest output in view.
+  useEffect(() => {
+    ausgabeRef.current?.scrollTo({ top: ausgabeRef.current.scrollHeight });
+  }, [ausgabe]);
+
+  // Arrow up/down walks through previously typed commands.
+  function verlaufNavigieren(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+    if (verlauf.length === 0) return;
+    event.preventDefault();
+    const start = verlaufIndex ?? verlauf.length;
+    const naechster = event.key === "ArrowUp" ? Math.max(0, start - 1) : start + 1;
+    if (naechster >= verlauf.length) {
+      setVerlaufIndex(null);
+      setEingabe("");
+    } else {
+      setVerlaufIndex(naechster);
+      setEingabe(verlauf[naechster]);
+    }
+  }
 
   function befehlAusfuehren(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const befehl = eingabe.trim().toLowerCase();
     if (!befehl) return;
+    setVerlauf((aktuelle) => [...aktuelle, eingabe.trim()]);
+    setVerlaufIndex(null);
 
     const [aktion, argument] = befehl.split(/\s+/);
     const antwort: string[] = [`$ ${eingabe}`];
@@ -33,6 +61,7 @@ export default function Terminal({ theme, themeName, onOpenApp, onCloseApp }: Te
         "matrix               Display digital rain",
         "neofetch             Show moonOS system information",
         "fortune              Print a random fortune",
+        "moon                 Show the current moon phase",
         "clear                Clear the terminal",
       );
     } else if (aktion === "apps") {
@@ -70,6 +99,13 @@ export default function Terminal({ theme, themeName, onOpenApp, onCloseApp }: Te
         "    /'\\_   _/`\\       Memory: Browser managed",
         "    \\___)=(___/       Theme: " + themes[themeName].name,
       );
+    } else if (aktion === "moon") {
+      const mond = moonPhase(new Date());
+      const tage = (datum: Date) => Math.max(0, Math.round((datum.getTime() - Date.now()) / 86_400_000));
+      antwort.push(
+        `${mond.emoji}  ${mond.name} · ${mond.illumination}% illuminated`,
+        `   Next full moon in ${tage(mond.nextFullMoon)} days, next new moon in ${tage(mond.nextNewMoon)} days.`,
+      );
     } else if (aktion === "fortune") {
       const fortunes = [
         "Small steps still move you forward. ✨",
@@ -89,14 +125,18 @@ export default function Terminal({ theme, themeName, onOpenApp, onCloseApp }: Te
 
   return (
     <div className={`flex min-h-0 flex-1 flex-col ${theme.terminal}`}>
-      <div className="flex-1 overflow-auto p-5 font-mono text-sm leading-6">
+      <div className="flex-1 cursor-text overflow-auto p-5 font-mono text-sm leading-6" ref={ausgabeRef} onClick={() => { if (!window.getSelection()?.toString()) eingabeRef.current?.focus(); }}>
         {ausgabe.map((zeile, index) => <div className="whitespace-pre-wrap" key={`${zeile}-${index}`}>{zeile}</div>)}
         <form className="flex items-center" onSubmit={befehlAusfuehren}>
           <span className="mr-2 text-[#9cb59e]">$</span>
           <input
             className="min-w-0 flex-1 bg-transparent outline-none placeholder:opacity-50"
+            ref={eingabeRef}
             value={eingabe}
             onChange={(event) => setEingabe(event.target.value)}
+            onKeyDown={verlaufNavigieren}
+            autoCapitalize="off"
+            autoComplete="off"
             placeholder="type a command..."
             autoFocus
             spellCheck={false}

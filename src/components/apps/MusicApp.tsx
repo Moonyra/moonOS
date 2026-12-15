@@ -1,5 +1,6 @@
 import { Music2 } from "lucide-react";
 import { themes } from "../../data/desktop";
+import NowPlaying from "../NowPlaying";
 import type { ThemeName } from "../../data/desktop";
 import loopingTheRooms from "../../assets/Looping the Rooms - rusino.mp4";
 import youngGirlA from "../../assets/siinamota - Young Girl A.mp4";
@@ -34,6 +35,8 @@ export default function MusicApp({ theme }: { theme: typeof themes[ThemeName] })
         </span>
         <span className="text-lg">↗</span>
       </a>
+
+      <NowPlaying muted={theme.muted} />
 
       {/* favorite genres */}
       <div className="mb-6">

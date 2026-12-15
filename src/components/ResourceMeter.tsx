@@ -1,6 +1,6 @@
 export default function ResourceMeter({ label, value }: { label: string; value: number }) {
   return (
-    <div className="hidden w-20 sm:block">
+    <div className="hidden w-20 lg:block">
     <div className="mb-1 flex justify-between font-mono text-sm">
         <span>{label}</span>
         <span>{value}%</span>
