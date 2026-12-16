@@ -91,7 +91,7 @@ export default function Terminal({ theme, themeName, onOpenApp, onCloseApp }: Te
       antwort.push(...rain);
     } else if (aktion === "neofetch") {
       antwort.push(
-        "        .--.          yannik@desktop",
+        "        .--.          moony@desktop ",
         "       |o_o |         ----------------",
         "       |:_/ |         OS: moonOS 1.0",
         "      //   \\ \\        Host: Personal Desktop",

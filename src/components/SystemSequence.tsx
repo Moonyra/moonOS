@@ -166,7 +166,7 @@ export default function SystemSequence({ type, onDone }: SystemSequenceProps) {
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#ad89d1] shadow-[0_0_10px_rgba(173,137,209,0.75)]" />
                 <span className="font-mono text-xs text-[#ddd0e9]">
-                  {isBooting ? "yannik@moonos:~$ startx" : "yannik@moonos:~$ shutdown"}
+                  {isBooting ? "moony@moonos:~$ startx" : "moony@moonos:~$ shutdown"}
                 </span>
               </div>
               <span className="font-mono text-[10px] tabular-nums text-[#8d7c9e]">
