@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { apps, themes } from "../../data/desktop";
 import type { AppId, ThemeName } from "../../data/desktop";
 import { moonPhase } from "../../lib/moon";
+import { texte } from "../../data/texte";
 
 export type TerminalProps = {
   theme: typeof themes[ThemeName];
@@ -12,10 +13,7 @@ export type TerminalProps = {
 
 export default function Terminal({ theme, themeName, onOpenApp, onCloseApp }: TerminalProps) {
   const [eingabe, setEingabe] = useState("");
-  const [ausgabe, setAusgabe] = useState<string[]>([
-    "moonOS Terminal [Version 1.0]",
-    'Type "help" to see available commands.',
-  ]);
+  const [ausgabe, setAusgabe] = useState<string[]>(texte.terminal.begruessung);
   const [verlauf, setVerlauf] = useState<string[]>([]);
   const [verlaufIndex, setVerlaufIndex] = useState<number | null>(null);
   const ausgabeRef = useRef<HTMLDivElement>(null);
@@ -107,13 +105,7 @@ export default function Terminal({ theme, themeName, onOpenApp, onCloseApp }: Te
         `   Next full moon in ${tage(mond.nextFullMoon)} days, next new moon in ${tage(mond.nextNewMoon)} days.`,
       );
     } else if (aktion === "fortune") {
-      const fortunes = [
-        "Small steps still move you forward. ✨",
-        "Any sufficiently advanced bug is indistinguishable from a feature.",
-        "Make something today that your future self will enjoy.",
-        "The best interface is the one that feels like home.",
-        "Keep creating weird little things. They often become the most memorable.",
-      ];
+      const { fortunes } = texte.terminal;
       antwort.push(fortunes[Math.floor(Math.random() * fortunes.length)]);
     } else {
       antwort.push(`Command not found: ${aktion}`, 'Type "help" for help.');
@@ -137,7 +129,7 @@ export default function Terminal({ theme, themeName, onOpenApp, onCloseApp }: Te
             onKeyDown={verlaufNavigieren}
             autoCapitalize="off"
             autoComplete="off"
-            placeholder="type a command..."
+            placeholder={texte.terminal.platzhalter}
             autoFocus
             spellCheck={false}
             aria-label="Terminal-Befehl"

@@ -1,6 +1,7 @@
 import { themes, wallpapers } from "../../data/desktop";
 import type { ThemeName } from "../../data/desktop";
 import WallpaperView from "../WallpaperView";
+import { texte } from "../../data/texte";
 
 type SettingsAppProps = {
   theme: typeof themes[ThemeName];
@@ -14,7 +15,7 @@ export default function SettingsApp({ theme, themeName, onThemeChange, wallpaper
   return (
     <div className={`space-y-7 p-7 ${theme.text}`}>
       <section className="space-y-3">
-        <div><h2 className="text-2xl font-bold">Settings</h2><p className={`mt-1 text-sm ${theme.muted}`}>Choose a theme for your desktop.</p></div>
+        <div><h2 className="text-2xl font-bold">Settings</h2><p className={`mt-1 text-sm ${theme.muted}`}>{texte.settings.themeUntertitel}</p></div>
         <div className="grid grid-cols-2 gap-3">
           {(Object.keys(themes) as ThemeName[]).map((name) => (
             <button className={`rounded-xl border p-3 text-left transition hover:-translate-y-0.5 ${themeName === name ? "border-[#6b9b70] ring-2 ring-[#6b9b70]/30" : "border-black/10"}`} key={name} onClick={() => onThemeChange(name)} aria-pressed={themeName === name}>
@@ -26,7 +27,7 @@ export default function SettingsApp({ theme, themeName, onThemeChange, wallpaper
       </section>
 
       <section className="space-y-3">
-        <div><h3 className="text-lg font-bold">Wallpaper</h3><p className={`mt-1 text-sm ${theme.muted}`}>Pick a background. Tip: right-click the desktop for quick access.</p></div>
+        <div><h3 className="text-lg font-bold">Wallpaper</h3><p className={`mt-1 text-sm ${theme.muted}`}>{texte.settings.wallpaperUntertitel}</p></div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {wallpapers.map((wallpaper) => (
             <button className={`rounded-xl border p-2 text-left transition hover:-translate-y-0.5 ${wallpaperId === wallpaper.id ? "border-[#6b9b70] ring-2 ring-[#6b9b70]/30" : "border-black/10"}`} key={wallpaper.id} onClick={() => onWallpaperChange(wallpaper.id)} aria-pressed={wallpaperId === wallpaper.id}>

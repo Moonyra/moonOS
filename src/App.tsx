@@ -11,6 +11,7 @@ import { useDesktopNotifications } from "./hooks/useDesktopNotifications";
 import { notify } from "./lib/notifications";
 import SystemSequence from "./components/SystemSequence";
 import WindowContent from "./components/WindowContent";
+import { fuellen, texte } from "./data/texte";
 
 const TASKBAR_HOEHE = 74;
 const THEME_KEY = "miraos-theme";
@@ -361,7 +362,7 @@ export default function App() {
             <div className={`min-h-0 flex-1 bg-black/10 ${id === "terminal" ? "flex flex-col" : ""}`}>
               <WindowContent appId={id} theme={theme} themeName={themeName} onThemeChange={setThemeName} wallpaperId={wallpaperId} onWallpaperChange={setWallpaperId} onOpenApp={appOeffnen} onCloseApp={fensterSchliessen} guestbookEntries={gaestebuchEintraege} onAddGuestbookEntry={(entry) => {
                 setGaestebuchEintraege((current) => [entry, ...current]);
-                notify({ icon: "💌", title: `Thanks, ${entry.name}!`, message: "Your note was added to the guestbook." });
+                notify({ icon: "💌", title: fuellen(texte.benachrichtigungen.gaestebuchDanke.titel, { name: entry.name }), message: fuellen(texte.benachrichtigungen.gaestebuchDanke.text, { name: entry.name }) });
               }} />
             </div>
           </section>

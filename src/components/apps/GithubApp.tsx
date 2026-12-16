@@ -5,6 +5,7 @@ import type { ThemeName } from "../../data/desktop";
 import { projects } from "../../data/projects";
 import { GITHUB_USER, relativeZeit, useGithub } from "../../hooks/useGithub";
 import type { GithubEvent } from "../../hooks/useGithub";
+import { texte } from "../../data/texte";
 
 const langColor: Record<string, string> = {
   Python: "#3572a5",
@@ -60,8 +61,8 @@ export default function GithubApp({ theme }: { theme: typeof themes[ThemeName] }
         )}
         <div className="min-w-0">
           <p className={`mb-1 font-mono text-xs uppercase tracking-widest ${theme.muted}`}>GitHub · @{GITHUB_USER}</p>
-          <h2 className="text-2xl font-bold">My code &amp; projects.</h2>
-          <p className={`mt-1 text-sm ${theme.muted}`}>{data?.user.bio ?? "Most of my coding projects end up on GitHub."}</p>
+          <h2 className="text-2xl font-bold">{texte.github.titel}</h2>
+          <p className={`mt-1 text-sm ${theme.muted}`}>{data?.user.bio ?? texte.github.ersatzBio}</p>
         </div>
       </div>
 
@@ -157,7 +158,7 @@ export default function GithubApp({ theme }: { theme: typeof themes[ThemeName] }
         rel="noreferrer"
       >
         <GitBranch size={16} />
-        Visit my GitHub
+        {texte.github.button}
         <span className="ml-1">↗</span>
       </a>
     </div>

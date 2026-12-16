@@ -16,7 +16,7 @@ Fenster öffnen, verschieben, minimieren, maximieren und in der Größe ändern.
   beim nächsten Besuch wiederhergestellt
 - Rechtsklick-Menü auf dem Desktop: Hintergrund, Theme, Apps öffnen, alle
   Fenster minimieren/schließen, Anordnung zurücksetzen
-- Wallpaper-Auswahl: Moonlight (Video), Duo, Moonyra, Nebula und Midnight
+- Wallpaper-Auswahl: Anime (Video), Nebula und Midnight
 - Themes: DarkPurple, Blossom, Darkblue und Dark (werden gespeichert)
 - Benachrichtigungen, z. B. Begrüßung, Gästebuch, Online/Offline sowie
   Discord-Status und Songwechsel

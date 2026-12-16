@@ -2,6 +2,8 @@ import { useState } from "react";
 import avatar from "../../assets/discord-avatar.jpg";
 import banner from "../../assets/discord-banner.jpg";
 import { activityText, statusInfo, useLanyard } from "../../hooks/useLanyard";
+import { texte } from "../../data/texte";
+import { projects } from "../../data/projects";
 
 const DISCORD_NAME = "moony.rae";
 
@@ -16,15 +18,16 @@ const favs = [
   { emoji: "🎮", label: "Games", value: "VRChat, osu!, Minecraft" },
 ];
 
+// Descriptions come from src/data/projects.ts, so they only need to be written once.
 const repos = [
-  { emoji: "🔊", name: "VRChatSoundboard", lang: "Python", description: "Soundboard for VRChat with collections, hotkeys and automatic OSC chatbox messages." },
-  { emoji: "🥽", name: "VRLinks", lang: "Python", description: "Keeps your website links organized so you can copy them in VR with one click." },
-  { emoji: "🌐", name: "VrcPresence", lang: "C#", description: "Discord Rich Presence for VRChat: world, instance, player count and a \"View World\" button." },
-  { emoji: "🎵", name: "OsuBeatmapUpdater", lang: "C#", description: "Finds outdated beatmaps in your osu!lazer library and downloads the updated sets." },
-  { emoji: "🎣", name: "AdvancedFishing-Plugin", lang: "Java", description: "Minecraft plugin with unique fish, traits, sizes, levels and an economy." },
-  { emoji: "🌙", name: "Veilkeeper-DiscordBOT", lang: "Java", description: "Discord bot with points, dreamy role progression and little fun features." },
-  { emoji: "🖥️", name: "moonOS", lang: "TypeScript", description: "This desktop! A portfolio that feels like a tiny operating system." },
-];
+  { emoji: "🔊", name: "VRChatSoundboard", lang: "Python" },
+  { emoji: "🥽", name: "VRLinks", lang: "Python" },
+  { emoji: "🌐", name: "VrcPresence", lang: "C#" },
+  { emoji: "🎵", name: "OsuBeatmapUpdater", lang: "C#" },
+  { emoji: "🎣", name: "AdvancedFishing-Plugin", lang: "Java" },
+  { emoji: "🌙", name: "Veilkeeper-DiscordBOT", lang: "Java" },
+  { emoji: "🖥️", name: "moonOS", lang: "TypeScript" },
+].map((repo) => ({ ...repo, description: projects.find((project) => project.repo === repo.name)?.description ?? "" }));
 
 const langColor: Record<string, string> = {
   Python: "bg-[#3572a5]",
@@ -44,7 +47,7 @@ export default function AboutApp() {
   // No data (no ID configured, not on the Lanyard server, or still loading): grey dot instead of a fake status.
   const status = lanyard.data
     ? statusInfo[lanyard.data.discord_status]
-    : { label: lanyard.loading ? "Lade Status…" : "Status nicht verfügbar", color: "bg-[#4e5058]" };
+    : { label: lanyard.loading ? texte.about.statusLaedt : texte.about.statusNichtVerfuegbar, color: "bg-[#4e5058]" };
   const aktivitaet = lanyard.data ? activityText(lanyard.data) : null;
 
   async function nameKopieren() {
@@ -73,7 +76,7 @@ export default function AboutApp() {
           </div>
           <div className="min-w-0 pb-1">
             <h2 className="text-2xl font-bold tracking-tight">Moonyra</h2>
-            <p className="text-sm text-[#b5bac1]">{DISCORD_NAME} • Developer • Creator • Dreamer</p>
+            <p className="text-sm text-[#b5bac1]">{DISCORD_NAME} • {texte.about.tagline}</p>
             {(lanyard.configured || import.meta.env.DEV) && (
               <p className="mt-1 truncate text-xs text-[#b5bac1]" title={aktivitaet ?? undefined}>
                 <span className="font-semibold text-[#dbdee1]">{status.label}</span>
@@ -86,7 +89,7 @@ export default function AboutApp() {
         </div>
 
         <p className="rounded-xl bg-[#1e1f22] p-4 leading-6 text-[#dbdee1]">
-          A little more about me, my hobbies and the things I enjoy ✨
+          {texte.about.intro}
         </p>
 
         <div className="grid gap-4 sm:grid-cols-2">

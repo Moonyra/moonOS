@@ -1,7 +1,5 @@
 import { Code2, Folder, GitBranch, MessageSquare, Music2, Settings, Terminal as TerminalIcon, UserRound } from "lucide-react";
 import moonVideo from "../assets/background.mp4";
-import bannerBild from "../assets/discord-banner.jpg";
-import avatarBild from "../assets/discord-avatar.jpg";
 
 // Discord user ID for live status via Lanyard (https://github.com/Phineas/lanyard).
 // Discord: Settings → Advanced → Developer Mode, then right-click your profile → "Copy User ID".
@@ -13,9 +11,7 @@ export type Wallpaper =
   | { id: string; name: string; kind: "css"; css: string };
 
 export const wallpapers: Wallpaper[] = [
-  { id: "moonlight", name: "Moonlight", kind: "video", src: moonVideo },
-  { id: "duo", name: "Duo", kind: "image", src: bannerBild, position: "center 30%" },
-  { id: "moonyra", name: "Moonyra", kind: "image", src: avatarBild, position: "center 25%" },
+  { id: "anime", name: "Anime", kind: "video", src: moonVideo },
   { id: "nebula", name: "Nebula", kind: "css", css: "radial-gradient(ellipse at 20% 20%, #5b3a8c 0%, transparent 55%), radial-gradient(ellipse at 80% 70%, #2b3f8f 0%, transparent 50%), radial-gradient(circle at 50% 110%, #8a3f74 0%, transparent 45%), #0d0a17" },
   { id: "midnight", name: "Midnight", kind: "css", css: "linear-gradient(160deg, #191428 0%, #0b0b12 55%, #12182a 100%)" },
 ];

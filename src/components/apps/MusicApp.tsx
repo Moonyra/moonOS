@@ -5,6 +5,7 @@ import type { ThemeName } from "../../data/desktop";
 import loopingTheRooms from "../../assets/Looping the Rooms - rusino.mp4";
 import youngGirlA from "../../assets/siinamota - Young Girl A.mp4";
 import yotsuyaSan from "../../assets/四ツ谷さんによろしく - Eight.mp4";
+import { texte } from "../../data/texte";
 
 export default function MusicApp({ theme }: { theme: typeof themes[ThemeName] }) {
   const honorableMentions = [
@@ -17,7 +18,7 @@ export default function MusicApp({ theme }: { theme: typeof themes[ThemeName] })
     <div className={`p-7 ${theme.text}`}>
       <h2 className="mb-1 text-2xl font-bold">Music</h2>
       <p className={`mb-6 text-sm ${theme.muted}`}>
-        A little look into my music taste ♡
+        {texte.music.untertitel}
       </p>
 
       <a
@@ -102,7 +103,7 @@ export default function MusicApp({ theme }: { theme: typeof themes[ThemeName] })
           Honorable Mentions
         </p>
         <p className={`mb-3 text-sm ${theme.muted}`}>
-          Music videos I love
+          {texte.music.musikvideosUntertitel}
         </p>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

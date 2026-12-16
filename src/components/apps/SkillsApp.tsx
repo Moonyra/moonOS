@@ -1,5 +1,6 @@
 import { themes } from "../../data/desktop";
 import type { ThemeName } from "../../data/desktop";
+import { texte } from "../../data/texte";
 
 export default function SkillsApp({ theme }: { theme: typeof themes[ThemeName] }) {
 const skillGroups = [
@@ -49,7 +50,7 @@ return (
         </p>
 
         <h2 className="text-3xl font-bold tracking-tight">
-          My toolbox.
+          {texte.skills.titel}
         </h2>
       </div>
 

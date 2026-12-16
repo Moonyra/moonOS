@@ -1,5 +1,6 @@
 import { MoonStar, Power, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
+import { texte } from "../data/texte";
 
 type SequencePhase = {
   progress: number;
@@ -8,28 +9,26 @@ type SequencePhase = {
   message: string;
 };
 
-const bootPhases: SequencePhase[] = [
-  { progress: 7, duration: 420, status: "Starting session", message: "[  OK  ] moonOS session started" },
-  { progress: 16, duration: 520, status: "Loading desktop", message: "[  OK  ] Loading desktop interface" },
-  { progress: 16, duration: 750, status: "Waiting for browser", message: "[ WAIT ] Waiting for browser resources" },
-  { progress: 34, duration: 560, status: "Preparing workspace", message: "[  OK  ] Preparing desktop workspace" },
-  { progress: 49, duration: 470, status: "Restoring local data", message: "[  OK  ] Reading guestbook from local storage" },
-  { progress: 49, duration: 720, status: "Checking local data", message: "[ WAIT ] Checking saved browser data" },
-  { progress: 72, duration: 650, status: "Loading desktop media", message: "[  OK  ] Preparing background media" },
-  { progress: 86, duration: 480, status: "Checking connection", message: "[  OK  ] Browser connection checked" },
-  { progress: 94, duration: 620, status: "Finishing setup", message: "[ WAIT ] Waiting for interface to finish loading" },
-  { progress: 100, duration: 420, status: "Desktop ready", message: "[  OK  ] moonOS desktop is ready" },
-];
+// Builds the timed phases from the log lines in src/data/texte.ts.
+// "[  OK  ]" lines move the progress bar forward, "[ WAIT ]" lines pause it a bit longer.
+function phasenAus(log: { status: string; meldung: string }[]): SequencePhase[] {
+  const okGesamt = Math.max(1, log.filter(({ meldung }) => !meldung.includes("WAIT")).length);
+  let okBisher = 0;
+  return log.map(({ status, meldung }, index) => {
+    const wartet = meldung.includes("WAIT");
+    if (!wartet) okBisher += 1;
+    const istLetzte = index === log.length - 1;
+    return {
+      status,
+      message: meldung,
+      progress: istLetzte ? 100 : Math.round((okBisher / okGesamt) * 100),
+      duration: wartet ? 700 : 500,
+    };
+  });
+}
 
-const shutdownPhases: SequencePhase[] = [
-  { progress: 12, duration: 420, status: "Closing windows", message: "[  OK  ] Closing open desktop windows" },
-  { progress: 28, duration: 460, status: "Saving local data", message: "[  OK  ] Guestbook changes saved by browser" },
-  { progress: 28, duration: 650, status: "Finishing browser tasks", message: "[ WAIT ] Waiting for browser tasks to finish" },
-  { progress: 52, duration: 520, status: "Stopping desktop", message: "[  OK  ] Stopping desktop animations" },
-  { progress: 73, duration: 470, status: "Releasing interface", message: "[  OK  ] Releasing desktop interface" },
-  { progress: 73, duration: 650, status: "Closing session", message: "[ WAIT ] Closing moonOS session" },
-  { progress: 100, duration: 520, status: "Session closed", message: "[  OK  ] moonOS session ended" },
-];
+const bootPhases = phasenAus(texte.boot.log);
+const shutdownPhases = phasenAus(texte.shutdown.log);
 
 type SystemSequenceProps = {
   type: "boot" | "shutdown";
@@ -149,15 +148,13 @@ export default function SystemSequence({ type, onDone }: SystemSequenceProps) {
               <Sparkles className="absolute right-0 top-2 text-[#d5b0f3]" size={15} />
             </div>
             <p className="mb-2 font-mono text-[10px] uppercase tracking-[.28em] text-[#ad8bc8]">
-              {isBooting ? "A new day, a new session" : "Until next time"}
+              {isBooting ? texte.boot.kicker : texte.shutdown.kicker}
             </p>
             <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              {isBooting ? "Waking up your world" : "See you under the moon"}
+              {isBooting ? texte.boot.titel : texte.shutdown.titel}
             </h1>
             <p className="mt-2 max-w-sm text-sm leading-6 text-[#9c91a8]">
-              {isBooting
-                ? "Getting your little corner of the internet ready."
-                : "Saving your session and tucking everything in."}
+              {isBooting ? texte.boot.untertitel : texte.shutdown.untertitel}
             </p>
           </div>
 
@@ -203,7 +200,7 @@ export default function SystemSequence({ type, onDone }: SystemSequenceProps) {
               />
             </div>
             <p className="mt-3 text-center font-mono text-[9px] tracking-[.14em] text-[#71647d]">
-              {isBooting ? "KERNEL 1.0.0-MOONOS · SESSION INITIALIZING" : "SYNCING SESSION · SAFE TO POWER OFF"}
+              {isBooting ? texte.boot.fusszeile : texte.shutdown.fusszeile}
             </p>
           </div>
         </div>

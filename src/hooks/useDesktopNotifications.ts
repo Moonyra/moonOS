@@ -1,11 +1,10 @@
 import { useEffect, useRef } from "react";
 import { notify } from "../lib/notifications";
 import { useLanyard } from "./useLanyard";
+import { fuellen, texte } from "../data/texte";
 
-const statusText = { online: "online", idle: "away", dnd: "on do not disturb", offline: "offline" } as const;
 
 const BESUCHT_KEY = "miraos-visited";
-const BEOBACHTET_KEY = "miraos-observed";
 
 // All the "system" notifications of moonOS: welcome, Discord status, song changes and connection changes.
 export function useDesktopNotifications({ ready, online }: { ready: boolean; online: boolean }) {
@@ -14,26 +13,17 @@ export function useDesktopNotifications({ ready, online }: { ready: boolean; onl
   const letzterStatus = useRef<string | undefined>(undefined);
   const letztesOnline = useRef(online);
 
-  // Welcome after the boot screen, plus a little wink later on (once per browser session).
+  // Welcome after the boot screen.
   useEffect(() => {
     if (!ready) return;
     const schonBesucht = window.localStorage.getItem(BESUCHT_KEY) !== null;
     window.localStorage.setItem(BESUCHT_KEY, new Date().toISOString());
     const willkommen = window.setTimeout(() => {
       notify(schonBesucht
-        ? { icon: "🌙", title: "Welcome back to moonOS!", message: "Your windows are right where you left them." }
-        : { icon: "👋", title: "Welcome to moonOS!", message: "Open apps from the taskbar or right-click the desktop for options.", app: "about" });
+        ? { icon: "🌙", title: texte.benachrichtigungen.willkommenZurueck.titel, message: texte.benachrichtigungen.willkommenZurueck.text }
+        : { icon: "👋", title: texte.benachrichtigungen.willkommen.titel, message: texte.benachrichtigungen.willkommen.text, app: "about" });
     }, 700);
-    const beobachtet = window.sessionStorage.getItem(BEOBACHTET_KEY) === null
-      ? window.setTimeout(() => {
-        window.sessionStorage.setItem(BEOBACHTET_KEY, "1");
-        notify({ icon: "👀", title: "Moonyra is observing you..", message: "Leave a note in the guestbook while you're here ✨", app: "guestbook" });
-      }, 30_000)
-      : undefined;
-    return () => {
-      window.clearTimeout(willkommen);
-      window.clearTimeout(beobachtet);
-    };
+    return () => window.clearTimeout(willkommen);
   }, [ready]);
 
   // Discord status and Spotify changes from Lanyard. The first response only sets the baseline.
@@ -47,8 +37,8 @@ export function useDesktopNotifications({ ready, online }: { ready: boolean; onl
         notify({
           icon: "🎧",
           image: data.spotify.album_art_url ?? undefined,
-          title: "Moonyra is listening to",
-          message: `${data.spotify.song} – ${data.spotify.artist.replaceAll(";", ",")}`,
+          title: texte.benachrichtigungen.hoertGerade.titel,
+          message: fuellen(texte.benachrichtigungen.hoertGerade.text, { song: data.spotify.song, artist: data.spotify.artist.replaceAll(";", ",") }),
           app: "music",
         });
       }
@@ -56,7 +46,7 @@ export function useDesktopNotifications({ ready, online }: { ready: boolean; onl
         const kamOnline = letzterStatus.current === "offline";
         notify({
           icon: data.discord_status === "offline" ? "💤" : kamOnline ? "🟢" : "🔔",
-          title: data.discord_status === "offline" ? "Moonyra went offline" : kamOnline ? "Moonyra is now online" : `Moonyra is now ${statusText[data.discord_status]}`,
+          title: { online: texte.benachrichtigungen.jetztOnline, idle: texte.benachrichtigungen.jetztAbwesend, dnd: texte.benachrichtigungen.jetztNichtStoeren, offline: texte.benachrichtigungen.jetztOffline }[data.discord_status],
           app: "about",
         });
       }
@@ -71,7 +61,7 @@ export function useDesktopNotifications({ ready, online }: { ready: boolean; onl
     if (online === letztesOnline.current) return;
     letztesOnline.current = online;
     notify(online
-      ? { icon: "📶", title: "Back online", message: "Connection restored." }
-      : { icon: "📡", title: "You're offline", message: "Some live features (GitHub, Discord) are paused." });
+      ? { icon: "📶", title: texte.benachrichtigungen.wiederOnline.titel, message: texte.benachrichtigungen.wiederOnline.text }
+      : { icon: "📡", title: texte.benachrichtigungen.offline.titel, message: texte.benachrichtigungen.offline.text });
   }, [online]);
 }

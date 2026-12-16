@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Disc3 } from "lucide-react";
 import { useLanyard } from "../hooks/useLanyard";
+import { texte } from "../data/texte";
 
 function zeit(ms: number) {
   const sekunden = Math.max(0, Math.floor(ms / 1000));
@@ -30,8 +31,8 @@ export default function NowPlaying({ muted }: { muted: string }) {
       <div className="mb-6 flex items-center gap-3 rounded-2xl border border-dashed border-white/10 px-4 py-4">
         <Disc3 className={muted} size={22} />
         <div>
-          <p className={`text-xs font-semibold uppercase tracking-wider ${muted}`}>Gerade gehört</p>
-          <p className="text-sm">Gerade läuft nichts 🌙</p>
+          <p className={`text-xs font-semibold uppercase tracking-wider ${muted}`}>{texte.music.geradeGehoert}</p>
+          <p className="text-sm">{texte.music.nichtsLaeuft}</p>
         </div>
       </div>
     );
@@ -62,7 +63,7 @@ export default function NowPlaying({ muted }: { muted: string }) {
             <span className="h-2/3 w-[3px] animate-pulse rounded-sm bg-[#1ed760] [animation-delay:200ms]" />
             <span className="h-1/2 w-[3px] animate-pulse rounded-sm bg-[#1ed760] [animation-delay:400ms]" />
           </span>
-          Gerade gehört
+          {texte.music.geradeGehoert}
         </p>
         <p className="truncate font-bold group-hover:underline">{spotify.song}</p>
         <p className={`truncate text-xs ${muted}`}>{artists} · {spotify.album}</p>

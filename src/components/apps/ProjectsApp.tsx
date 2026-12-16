@@ -2,6 +2,7 @@ import { Lock } from "lucide-react";
 import { themes } from "../../data/desktop";
 import type { ThemeName } from "../../data/desktop";
 import { projects } from "../../data/projects";
+import { texte } from "../../data/texte";
 
 export default function ProjectsApp({ theme }: { theme: typeof themes[ThemeName] }) {
   return (
@@ -9,9 +10,9 @@ export default function ProjectsApp({ theme }: { theme: typeof themes[ThemeName]
       {/* header */}
       <div className="mb-6">
         <p className={`mb-1 font-mono text-xs uppercase tracking-widest ${theme.muted}`}>Projects</p>
-        <h2 className="text-3xl font-bold tracking-tight">Things I&apos;ve built.</h2>
+        <h2 className="text-3xl font-bold tracking-tight">{texte.projects.titel}</h2>
         <p className={`mt-2 text-sm leading-6 ${theme.muted}`}>
-          A collection of projects, experiments and things I&apos;ve spent some of my time on.
+          {texte.projects.untertitel}
         </p>
       </div>
 
