@@ -25,7 +25,6 @@ const repos = [
   { emoji: "🌐", name: "VrcPresence", lang: "C#" },
   { emoji: "🎵", name: "OsuBeatmapUpdater", lang: "C#" },
   { emoji: "🎣", name: "AdvancedFishing-Plugin", lang: "Java" },
-  { emoji: "🌙", name: "Veilkeeper-DiscordBOT", lang: "Java" },
   { emoji: "🖥️", name: "moonOS", lang: "TypeScript" },
 ].map((repo) => ({ ...repo, description: projects.find((project) => project.repo === repo.name)?.description ?? "" }));
 

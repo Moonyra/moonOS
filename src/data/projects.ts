@@ -52,14 +52,6 @@ export const projects: Project[] = [
     repo: "AdvancedFishing-Plugin",
   },
   {
-    icon: "🌙",
-    name: "Veilkeeper",
-    type: "Discord Bot",
-    description: "A Discord bot with an activity-based points system, dreamy role progression and little fun features.",
-    tech: ["Java", "JDA", "MySQL"],
-    repo: "Veilkeeper-DiscordBOT",
-  },
-  {
     icon: "🖥️",
     name: "moonOS",
     type: "Web Development",
